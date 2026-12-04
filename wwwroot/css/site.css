@@ -1,0 +1,351 @@
+
+/* =====================================
+   SIMPLE SHOP - GLOBAL STYLES
+===================================== */
+
+:root {
+    --primary: #635bff;
+    --primary-dark: #5046e5;
+    --secondary: #64748b;
+    --background: #f5f6fa;
+    --white: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --border: #e5e7eb;
+    --success: #16a34a;
+    --danger: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    min-height: 100vh;
+}
+
+/* =====================================
+   HEADINGS
+===================================== */
+
+h1, h2, h3, h4, h5, h6 {
+    color: var(--text);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 28px;
+    margin-bottom: 20px;
+}
+
+p {
+    color: var(--muted);
+    line-height: 1.6;
+}
+
+/* =====================================
+   CONTAINERS
+===================================== */
+
+.container {
+    max-width: 1150px;
+}
+
+/* =====================================
+   BUTTONS
+===================================== */
+
+.btn {
+    padding: 10px 20px;
+    border-radius: 8px;
+    font-weight: 600;
+    border: none;
+    transition: all 0.2s ease;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+    .btn-primary:hover {
+        background: var(--primary-dark);
+        color: white;
+        transform: translateY(-1px);
+    }
+
+.btn-success {
+    background: var(--success);
+    color: white;
+}
+
+    .btn-success:hover {
+        background: #15803d;
+        color: white;
+    }
+
+.btn-danger {
+    background: var(--danger);
+    color: white;
+}
+
+    .btn-danger:hover {
+        background: #b91c1c;
+        color: white;
+    }
+
+.btn-info {
+    background: #0ea5e9;
+    color: white;
+}
+
+    .btn-info:hover {
+        background: #0284c7;
+        color: white;
+    }
+
+.btn-secondary {
+    background: #64748b;
+    color: white;
+}
+
+/* =====================================
+   INPUT FIELDS
+===================================== */
+
+.form-control {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 14px;
+    font-size: 15px;
+    background: white;
+    box-shadow: none;
+}
+
+    .form-control:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 3px rgba(99, 91, 255, 0.12);
+    }
+
+label {
+    font-weight: 600;
+    margin-bottom: 8px;
+    color: #334155;
+}
+
+/* =====================================
+   LOGIN AND REGISTER PAGES
+===================================== */
+
+.container[style*="max-width: 450px"] {
+    background: white;
+    padding: 35px !important;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.07);
+    margin-top: 65px !important;
+}
+
+    .container[style*="max-width: 450px"] h2 {
+        margin-bottom: 30px;
+        color: var(--primary);
+    }
+
+    .container[style*="max-width: 450px"] .mb-3 {
+        margin-bottom: 20px !important;
+    }
+
+/* =====================================
+   ADMIN DASHBOARD
+===================================== */
+
+.container.mt-4 {
+    padding-top: 20px;
+    padding-bottom: 40px;
+}
+
+    .container.mt-4 > h2 {
+        margin-bottom: 25px;
+    }
+
+    .container.mt-4 > .mb-3 {
+        display: flex;
+        gap: 12px;
+        flex-wrap: wrap;
+        margin-bottom: 30px !important;
+    }
+
+/* =====================================
+   SEARCH BAR
+===================================== */
+
+.input-group {
+    max-width: 550px;
+}
+
+    .input-group .form-control {
+        border-radius: 8px 0 0 8px;
+    }
+
+    .input-group .btn {
+        border-radius: 0 8px 8px 0;
+    }
+
+/* =====================================
+   TABLE DESIGN
+===================================== */
+
+.table {
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    margin-top: 20px;
+    border-color: var(--border);
+}
+
+    .table thead {
+        background: #eef0ff;
+    }
+
+        .table thead th {
+            color: #4338ca;
+            font-weight: 700;
+            padding: 16px;
+            border-bottom: 1px solid var(--border);
+        }
+
+    .table tbody td {
+        padding: 15px 16px;
+        vertical-align: middle;
+        color: #475569;
+    }
+
+    .table tbody tr:hover {
+        background: #f8f9ff;
+    }
+
+/* =====================================
+   PRODUCT CARDS
+===================================== */
+
+.card {
+    background: white;
+    border: 1px solid var(--border) !important;
+    border-radius: 14px !important;
+    padding: 24px !important;
+    height: 100%;
+    transition: all 0.25s ease;
+    box-shadow: 0 3px 12px rgba(15, 23, 42, 0.03);
+}
+
+    .card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 25px rgba(15, 23, 42, 0.08);
+        border-color: #c7c4ff !important;
+    }
+
+    .card h5 {
+        font-size: 19px;
+        margin-bottom: 12px;
+    }
+
+    .card p {
+        font-size: 14px;
+        margin-bottom: 18px;
+    }
+
+    .card h6 {
+        font-size: 20px;
+        color: var(--success) !important;
+        font-weight: 700;
+    }
+
+/* =====================================
+   PRODUCT ADD FORM
+===================================== */
+
+.container[style*="max-width: 600px"] {
+    background: white;
+    padding: 35px !important;
+    border-radius: 16px;
+    box-shadow: 0 8px 30px rgba(15, 23, 42, 0.06);
+}
+
+    .container[style*="max-width: 600px"] h2 {
+        margin-bottom: 25px;
+    }
+
+    .container[style*="max-width: 600px"] .mb-3 {
+        margin-bottom: 20px !important;
+    }
+
+/* =====================================
+   ALERTS
+===================================== */
+
+.alert {
+    border-radius: 8px;
+    padding: 12px 15px;
+}
+
+/* =====================================
+   LINKS
+===================================== */
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+    a:hover {
+        color: var(--primary-dark);
+        text-decoration: underline;
+    }
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 768px) {
+
+    h2 {
+        font-size: 23px;
+    }
+
+    .container[style*="max-width: 450px"],
+    .container[style*="max-width: 600px"] {
+        margin: 20px 12px !important;
+        padding: 22px !important;
+    }
+
+    .container.mt-4 {
+        padding-left: 15px;
+        padding-right: 15px;
+    }
+
+        .container.mt-4 > .mb-3 {
+            gap: 8px;
+        }
+
+    .btn {
+        padding: 9px 13px;
+        font-size: 14px;
+    }
+
+    .table {
+        font-size: 13px;
+    }
+
+        .table thead th,
+        .table tbody td {
+            padding: 10px;
+        }
+
+    .input-group {
+        max-width: 100%;
+    }
+}

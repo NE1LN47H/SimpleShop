@@ -1,0 +1,61 @@
+﻿@model List<SimpleShop.Models.Product>
+
+@{
+    ViewData["Title"] = "Admin Dashboard";
+}
+
+<div class="container mt-4">
+
+    <h2>Admin Dashboard</h2>
+
+    <div class="mb-3">
+        <a asp-action="AddProduct"
+           class="btn btn-success">Add Product</a>
+
+        <a asp-action="Customers"
+           class="btn btn-info">View Customers</a>
+    </div>
+
+    <h4>Product List</h4>
+
+    <form method="get" asp-action="Index" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="search"
+                   value="@ViewBag.Search"
+                   class="form-control"
+                   placeholder="Search products..." />
+
+            <button class="btn btn-primary">Search</button>
+        </div>
+    </form>
+
+    <table class="table table-bordered">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Product Name</th>
+                <th>Description</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            @foreach (var product in Model)
+            {
+                <tr>
+                    <td>@product.Id</td>
+                    <td>@product.Name</td>
+                    <td>@product.Description</td>
+                    <td>₹@product.Price</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <form method="post" asp-controller="Account"
+          asp-action="Logout">
+        @Html.AntiForgeryToken()
+        <button class="btn btn-danger">Logout</button>
+    </form>
+
+</div>

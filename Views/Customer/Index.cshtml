@@ -1,0 +1,51 @@
+﻿@model List<SimpleShop.Models.Product>
+
+<div class="container mt-4">
+
+    <h2>Welcome to Simple Shop</h2>
+
+    <p>Browse our available products.</p>
+
+    <form method="get" asp-action="Index" class="mb-3">
+
+        <div class="input-group">
+            <input type="text" name="search"
+                   value="@ViewBag.Search"
+                   class="form-control"
+                   placeholder="Search products..." />
+
+            <button class="btn btn-primary">Search</button>
+        </div>
+
+    </form>
+
+    <div class="row">
+
+        @foreach (var product in Model)
+        {
+            <div class="col-md-4 mb-3">
+
+                <div class="card p-3">
+
+                    <h5>@product.Name</h5>
+
+                    <p>@product.Description</p>
+
+                    <h6 class="text-success">
+                        ₹@product.Price
+                    </h6>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+    <form method="post" asp-controller="Account"
+          asp-action="Logout">
+        @Html.AntiForgeryToken()
+        <button class="btn btn-danger">Logout</button>
+    </form>
+
+</div>

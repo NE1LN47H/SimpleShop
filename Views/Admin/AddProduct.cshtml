@@ -1,0 +1,42 @@
+﻿@model SimpleShop.Models.Product
+
+<div class="container mt-4" style="max-width: 600px">
+
+    <h2>Add New Product</h2>
+
+    <form method="post" asp-action="AddProduct">
+
+        @Html.AntiForgeryToken()
+
+        <div asp-validation-summary="All"
+             class="text-danger"></div>
+
+        <div class="mb-3">
+            <label asp-for="Name">Product Name</label>
+            <input asp-for="Name" class="form-control" />
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description">Description</label>
+            <textarea asp-for="Description"
+                      class="form-control"></textarea>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Price">Price</label>
+            <input asp-for="Price" type="number"
+                   step="0.01" min="0"
+                   class="form-control" />
+        </div>
+
+        <button type="submit" class="btn btn-success">
+            Save Product
+        </button>
+
+        <a asp-action="Index" class="btn btn-secondary">
+            Back
+        </a>
+
+    </form>
+
+</div>
