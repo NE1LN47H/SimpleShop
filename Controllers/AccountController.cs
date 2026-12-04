@@ -59,6 +59,37 @@ namespace SimpleShop.Controllers
             return View();
         }
 
+        // Dedicated Admin login page
+        public async Task<IActionResult> AdminLogin()
+        {
+            ViewBag.HasAdmin = await AdminExistsAsync();
+            return View();
+        }
+
+        // Dedicated Admin login form submission
+        [HttpPost]
+        [ValidateAntiForgeryToken]
+        public async Task<IActionResult> AdminLogin(
+            string email, string password)
+        {
+            var user = await _userManager.FindByEmailAsync(email);
+            if (user != null && await _userManager.IsInRoleAsync(user, "Admin"))
+            {
+                var result = await _signInManager.PasswordSignInAsync(
+                    email, password, false, false);
+
+                if (result.Succeeded)
+                {
+                    return RedirectToAction("Index", "Admin");
+                }
+            }
+
+            ViewBag.Error = "Invalid admin email or password";
+            ViewBag.HasAdmin = await AdminExistsAsync();
+
+            return View();
+        }
+
         // Registration page
         public IActionResult Register()
         {
