@@ -1,15 +1,17 @@
-﻿@model SimpleShop.Models.Product
+@model SimpleShop.Models.Product
+
+@{
+    ViewData["Title"] = "Edit Product";
+}
 
 <div class="container mt-4" style="max-width: 600px">
+    <h2>Edit Product</h2>
 
-    <h2>Add New Product</h2>
-
-    <form method="post" asp-action="AddProduct">
-
+    <form method="post" asp-action="Edit">
         @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="Id" />
 
-        <div asp-validation-summary="All"
-             class="text-danger"></div>
+        <div asp-validation-summary="All" class="text-danger"></div>
 
         <div class="mb-3">
             <label asp-for="Name">Product Name</label>
@@ -18,8 +20,7 @@
 
         <div class="mb-3">
             <label asp-for="Description">Description</label>
-            <textarea asp-for="Description"
-                      class="form-control"></textarea>
+            <textarea asp-for="Description" class="form-control"></textarea>
         </div>
 
         <div class="mb-3">
@@ -29,14 +30,13 @@
                    class="form-control" />
         </div>
 
-        <button type="submit" class="btn btn-success">
-            Save Product
+        <button type="submit" class="btn btn-primary">
+            Update Product
         </button>
 
         <a asp-action="Index" class="btn btn-secondary">
             Back
         </a>
-
     </form>
-
 </div>
+
