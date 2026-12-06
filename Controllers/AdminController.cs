@@ -38,29 +38,6 @@ namespace SimpleShop.Controllers
             return View(await products.ToListAsync());
         }
 
-        // Add product page
-        public IActionResult AddProduct()
-        {
-            return View();
-        }
-
-        // Save product
-        [HttpPost]
-        [ValidateAntiForgeryToken]
-        public async Task<IActionResult> AddProduct(Product product)
-        {
-            if (ModelState.IsValid)
-            {
-                _context.Products.Add(product);
-
-                await _context.SaveChangesAsync();
-
-                return RedirectToAction("Index");
-            }
-
-            return View(product);
-        }
-
         // Customer list
         public async Task<IActionResult> Customers()
         {
