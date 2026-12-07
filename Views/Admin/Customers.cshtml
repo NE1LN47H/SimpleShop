@@ -27,8 +27,13 @@
 
     </table>
 
-    <a asp-action="Index" class="btn btn-secondary">
-        Back to Dashboard
-    </a>
+    <div class="d-flex gap-2">
+        <a asp-controller="CustomersPdf" asp-action="Download" class="btn btn-primary">
+            Download PDF
+        </a>
+        <a asp-action="Index" class="btn btn-secondary">
+            Back to Dashboard
+        </a>
+    </div>
 
 </div>

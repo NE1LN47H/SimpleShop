@@ -8,9 +8,12 @@
 
     <h2>Admin Dashboard</h2>
 
-    <div class="mb-3">
-        <a asp-action="AddProduct"
+    <div class="mb-3 d-flex gap-2">
+        <a asp-controller="Products" asp-action="Create"
            class="btn btn-success">Add Product</a>
+
+        <a asp-controller="Products" asp-action="Index"
+           class="btn btn-primary">Manage Products</a>
 
         <a asp-action="Customers"
            class="btn btn-info">View Customers</a>
@@ -36,6 +39,7 @@
                 <th>Product Name</th>
                 <th>Description</th>
                 <th>Price</th>
+                <th>Actions</th>
             </tr>
         </thead>
 
@@ -47,6 +51,17 @@
                     <td>@product.Name</td>
                     <td>@product.Description</td>
                     <td>₹@product.Price</td>
+                    <td>
+                        <div class="d-flex gap-2">
+                            <a asp-controller="Products" asp-action="Edit" asp-route-id="@product.Id"
+                               class="btn btn-sm btn-warning">Edit</a>
+                            <form method="post" asp-controller="Products" asp-action="Delete" asp-route-id="@product.Id"
+                                  onsubmit="return confirm('Delete this product?');">
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                            </form>
+                        </div>
+                    </td>
                 </tr>
             }
         </tbody>
